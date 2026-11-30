@@ -21,10 +21,59 @@ for the decklist itself, and I use EDHrec to see what cards are good, and
 This project will use data from two different APIs.
 The first API is the scryfall API, for magic the gathering card text and rules and images and stuff.
 The second API will be the Archidekt API. Archidekt is a popular site where users can create decklists.
+The first API Scryfall works great and I forsee no issues with it.
+The second API Archidekt is still in beta, and has a request limit of about 60 decks a minute, which is rough.
+I feel like this would be enough to get a very baseline feel of the most popular cards for specific commanders. Some of the
+more niche cards might be missed, but I think it'd be good enough for just like the top 5 most popular synergies or something.
 
 The JSON exmaples will be put at the end, as they are large.
 
+## Tech Stack Decisions
+I will be using mostly vanilla JS for this, as I am most familiar with that, but may use vue for some of the more complex things or 
+things that I want to look really pretty.
 
+## Sketch
+Included in this same directory
+
+## Data starter:
+I will be storing deck data in the local storage, which is just a class that has a list of card ids and a name, as well as potentially a color identity and a price.
+
+Scryfall, normalizing "Clash of wills"
+{art:  "https://cards.scryfall.io/normal/front/6/6/665ee42f-8d76-4f8b-9dd3-7455a90f0da7.jpg?1783938353"
+colors: ['U']
+cost: "{X}{U}"
+id: "665ee42f-8d76-4f8b-9dd3-7455a90f0da7"
+name: "Clash of Wills"
+printing: "ori"
+text: "Counter target spell unless its controller pays {X}."
+type: "Instant"}
+
+Archidekt data won't need to be stored, as it's just used for the synergy feature, but here's an example of the deck data. Likely I would grab about 50-100 of these over a minute or so and identify ids that come up frequently between all of them, excluding common ids like sol ring, path to exile, and more.
+
+Archidekt, normalizing "https://archidekt.com/api/decks/28844885/"
+
+Deck: [153930,156172,122279,154436,120280,38421,89650,108109,156118,108295,43069,121742,113220,137437,136188,43100,102436,81740,149852,133854,150563,35995,78112,153941,141484,127879,140695,154467,114068,149157,86952,48426,101150,104571,155579,153304,116122,157612,156083,122225,157626,157477,155976,155868,155652,155942,122248,122247,81513,91794,156090,37303,142826,122249,135513,40053,122240,157462,59171,94500,116174,157617,157433,157446,132008,156005,91652,91655,150191,150209,104525,114013,104501,156778,114356,91654,91656,91678,91681,91679,156782,156779,91651,91677,102281,91649,156781,102284,86658,102282,86652,91648,86656,91647,156780,86654,119501,102283,102280,95319]
+
+## Data Viability:
+
+Scryfall:
+CORS: access-control-allow-origin: *
+
+2 requests up up to 175 cards per second
+
+I must credit scryfall in my app
+
+Data can vary depedning on certain things (like if the card is double sided or single sided), but is fully standardized.
+
+Archidekt:
+
+CORS: access-control-allow-origin: http://localhost:3000
+
+40-80 requests per minute
+
+No formal attribution rules published, still in beta
+
+Data sometimes rough around the edges, not fully standardized, as it is still in beta
 
 
 {
