@@ -5,23 +5,25 @@
     const emailInput = ref("");
     const detailsInput = ref("");
 
-    const emit = defineEmits(["new-data","error"]);
+    const errorMessage = ref("");
+
+    const emit = defineEmits(["next","back"]);
 
     function validateData(){
         if(nameInput.value.trim().length === 0){
-            emit("error","Name cannot be empty");
+            errorMessage.value = "Name cannot be empty";
             return false;
         }
         if(emailInput.value.trim().length === 0){
-            emit("error","Email cannot be empty");
+            errorMessage.value = "Email cannot be empty";
             return false;
         }
         if(!emailInput.value.includes("@") || !emailInput.value.includes(".")){
-            emit("error","Invalid email");
+            errorMessage.value = "Invalid email";
             return false;
         }
         if(detailsInput.value.trim().length === 0){
-            emit("error","Details cannot be empty");
+            errorMessage.value = "Details cannot be empty";
             return false;
         }
         return true;
@@ -32,11 +34,15 @@
             return;
         }
 
-        emit("new-data",{
+        emit("next",{
             name:nameInput.value,
             email:emailInput.value,
             details:detailsInput.value
         });
+    }
+
+    function goBack(){
+        emit("back");
     }
 </script>
 
@@ -44,13 +50,18 @@
     <form id="stepOneForm" @submit.prevent="submitData">
         <h2>Personal Information</h2>
         <label for="nameInput">Enter your name</label>
-        <input id="nameInput" type="text" v-model="nameInput" placeholder="Full name?">
+        <input id="nameInput" type="text" v-model="nameInput" placeholder="Full name">
         <label for="emailInput">Enter your email</label>
-        <input id="emailInput" type="text" v-model="emailInput">
+        <input id="emailInput" type="text" v-model="emailInput" placeholder="example@mail.com">
         <label for="detailsInput">What're some things we should know about you?</label>
         <input id="detailsInput" type="text" v-model="detailsInput" placeholder="details">
+        <span>{{ errorMessage }}</span>
         <br>
-        <button id="stepOneButton" type="submit">Submit</button>
+        <button id="stepOneSubmitButton" type="submit">Submit</button>
+        <br>
+    </form>
+    <form id="stepOneBackForm" @submit.prevent="goBack">
+        <button id="stepOneBackButton" type="submit">Back</button>
     </form>
 </template>
 

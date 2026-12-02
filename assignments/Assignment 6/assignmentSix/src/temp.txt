@@ -1,0 +1,12 @@
+<label>
+            Friday mornings
+        </label>
+        <input type="checkbox" value="poetry" v-model="fridayMorning">
+        <label>
+            Friday afternoon
+        </label>
+        <input type="checkbox" value="poetry" v-model="fridayAfternoon">
+        <label>
+            Friday evening
+        </label>
+        <input type="checkbox" value="poetry" v-model="fridayEvening">

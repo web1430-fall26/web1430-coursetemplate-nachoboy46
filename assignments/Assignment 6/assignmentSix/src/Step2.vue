@@ -3,7 +3,9 @@
 
     const interests = ref([]);
 
-    const emit = defineEmits(["new-checkboxes","error"]);
+    const errorMessage = ref("");
+
+    const emit = defineEmits(["next","back"]);
     
 
     function validateData(){
@@ -16,10 +18,13 @@
 
     function submitData(){
         if(!validateData()){
-            emit("error","No interests selected");
             return;
         }
-        emit("new-checkboxes",interests.value);
+        emit("next",interests.value);
+    }
+
+    function goBack(){
+        emit("back");
     }
 </script>
 
@@ -50,7 +55,12 @@
             <input type="checkbox" value="cybersecurity" v-model="interests">
             Cybersecurity
         </label>
+        <span>{{ errorMessage }}</span>
         <br>
         <button id="stepTwoButton" type="submit">Submit</button>
+        <br>
+    </form>
+    <form id="stepTwoBackForm" @submit.prevent="goBack">
+        <button id="stepTwoBackButton" type="submit">Back</button>
     </form>
 </template>
