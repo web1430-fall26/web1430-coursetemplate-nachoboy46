@@ -34,6 +34,7 @@
             return;
         }
 
+        errorMessage.value="";
         emit("next",{
             name:nameInput.value,
             email:emailInput.value,

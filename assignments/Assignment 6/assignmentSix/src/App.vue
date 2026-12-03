@@ -5,8 +5,8 @@
   import Step1 from './Step1.vue';
   import Step2 from './Step2.vue';
   import Step3 from './Step3.vue';
-  // import ReviewStep from './ReviewStep.vue';
-  // import SuccessView from './SuccessView.vue';
+  import ReviewStep from './ReviewStep.vue';
+  import SuccessView from './SuccessView.vue';
 
   // const stepOneErrorMessage = ref("");
   // const stepTwoErrorMessage = ref("");
@@ -41,17 +41,35 @@
   // }
 
   const currentStep = ref(1);
+  const appData = ref([{},[],[]]);
 
-  function nextStep(){
-    currentStep.value++;
+  function nextStep(data){
+    //if(data){
+      appData.value[currentStep.value-1]=data;
+      currentStep.value++;
+    //}
+  }
+
+  function backStep(){
+    if (currentStep.value > 1){
+      currentStep.value--;
+    }
   }
 </script>
 
 <template>
-  <Step1 v-if="currentStep === 1" @next="nextStep"/>
-  <Step2 v-else-if="currentStep === 2" @next="nextStep"/>
-  <Step3 v-else-if="currentStep === 3" @next="nextStep"/>
-  <ReviewStep v-else-if="currentStep === 4" @next="nextStep"/>
+  <Step1 v-if="currentStep === 1" @next="nextStep" @back="backStep"/>
+  <Step2 v-else-if="currentStep === 2" @next="nextStep" @back="backStep"/>
+  <Step3 v-else-if="currentStep === 3" @next="nextStep" @back="backStep"/>
+  <ReviewStep v-else-if="currentStep === 4" @next="nextStep" @back="backStep"
+  :stepOneData="appData[0]"
+  :stepTwoData="appData[1]"
+  :stepThreeData="appData[2]"/>
+  <SuccessView v-else-if="currentStep===5" @back="backStep"
+  :stepOneData="appData[0]"
+  :stepTwoData="appData[1]"
+  :stepThreeData="appData[2]"/>
+  
   
   <!-- <Step1 @new-data="addStepOneData" @error="addStepOneData"/>
   <span class="error-message">{{ stepOneErrorMessage }}</span>

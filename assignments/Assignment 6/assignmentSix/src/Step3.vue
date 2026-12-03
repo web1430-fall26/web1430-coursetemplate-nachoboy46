@@ -1,4 +1,6 @@
 <script setup>
+    import { ref } from "vue";
+
     const availabilities = ref([]);
 
     const errorMessage = ref("");
@@ -17,6 +19,7 @@
         if(!validateData()){
             return;
         }
+        errorMessage.value = "Please select at least one option";
         emit("next",availabilities.value);
     }
 
@@ -33,15 +36,15 @@
             <h3>Mondays</h3>
             <label>
                 Monday mornings
-                <input type="checkbox" value="mondayMorning" v-model="availabilities">
+                <input type="checkbox" value="Monday Morning" v-model="availabilities">
             </label>
             <label>
                 Monday afternoon
-                <input type="checkbox" value="mondayAfternoon" v-model="availabilities">
+                <input type="checkbox" value="Monday Afternoon" v-model="availabilities">
             </label>
             <label>
                 Monday evening
-                <input type="checkbox" value="mondayEvening" v-model="availabilities">
+                <input type="checkbox" value="Monday Evening" v-model="availabilities">
             </label>
         </section>
 
@@ -49,15 +52,15 @@
             <h3>Tuesdays</h3>
             <label>
                 Tuesday mornings
-                <input type="checkbox" value="tuesdayMorning" v-model="availabilities">
+                <input type="checkbox" value="Tuesday Morning" v-model="availabilities">
             </label>
             <label>
                 Tuesday afternoon
-                <input type="checkbox" value="tuesdayAfternoon" v-model="availabilities">
+                <input type="checkbox" value="Tuesday Afternoon" v-model="availabilities">
             </label>
             <label>
                 Tuesday evening
-                <input type="checkbox" value="tuesdayEvening" v-model="availabilities">
+                <input type="checkbox" value="Tuesday Evening" v-model="availabilities">
             </label>
         </section>
 
@@ -65,15 +68,15 @@
             <h3>Wednesdays</h3>
             <label>
                 Wednesday mornings
-                <input type="checkbox" value="wednesdayMorning" v-model="availabilities">
+                <input type="checkbox" value="Wednesday Morning" v-model="availabilities">
             </label>
             <label>
                 Wednesday afternoon
-                <input type="checkbox" value="wednesdayAfternoon" v-model="availabilities">
+                <input type="checkbox" value="Wednesday Afternoon" v-model="availabilities">
             </label>
             <label>
                 Wednesday evening
-                <input type="checkbox" value="wednesdayEvening" v-model="availabilities">
+                <input type="checkbox" value="Wednesday Evening" v-model="availabilities">
             </label>
         </section>
 
@@ -81,15 +84,15 @@
             <h3>Thursdays</h3>
             <label>
                 Thursday mornings
-                <input type="checkbox" value="thursdayMorning" v-model="availabilities">
+                <input type="checkbox" value="Thursday Morning" v-model="availabilities">
             </label>
             <label>
                 Thursday afternoon
-                <input type="checkbox" value="thursdayAfternoon" v-model="availabilities">
+                <input type="checkbox" value="Thursday Afternoon" v-model="availabilities">
             </label>
             <label>
                 Thursday evening
-                <input type="checkbox" value="thursdayEvening" v-model="availabilities">
+                <input type="checkbox" value="Thursday Evening" v-model="availabilities">
             </label>
         </section>
 
@@ -97,15 +100,15 @@
             <h3>Fridays</h3>
             <label>
                 Friday mornings
-                <input type="checkbox" value="fridayMorning" v-model="availabilities">
+                <input type="checkbox" value="Friday Morning" v-model="availabilities">
             </label>
             <label>
                 Friday afternoon
-                <input type="checkbox" value="fridayAfternoon" v-model="availabilities">
+                <input type="checkbox" value="Friday Afternoon" v-model="availabilities">
             </label>
             <label>
                 Friday evening
-                <input type="checkbox" value="fridayEvening" v-model="availabilities">
+                <input type="checkbox" value="Friday Evening" v-model="availabilities">
             </label>
             <span>{{ errorMessage }}</span>
         </section>
