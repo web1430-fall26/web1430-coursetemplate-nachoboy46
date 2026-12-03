@@ -1,7 +1,11 @@
 <script setup>
     import { ref } from "vue";
 
-    const availabilities = ref([]);
+    const props = defineProps({
+        savedData: Array
+    });
+
+    const availabilities = ref([...props.savedData]); // ... important once again don't remove ammon
 
     const errorMessage = ref("");
 
@@ -17,9 +21,10 @@
 
     function submitData(){
         if(!validateData()){
+            errorMessage.value = "Please select at least one option";
             return;
         }
-        errorMessage.value = "Please select at least one option";
+        errorMessage.value = "";
         emit("next",availabilities.value);
     }
 
@@ -110,12 +115,11 @@
                 Friday evening
                 <input type="checkbox" value="Friday Evening" v-model="availabilities">
             </label>
-            <span>{{ errorMessage }}</span>
         </section>
 
 
 
-        <span>{{ errorMessage }}</span>
+        <span class="error-message">{{ errorMessage }}</span>
         <br>
         <button id="stepTwoButton" type="submit">Submit</button>
         <br>
@@ -140,5 +144,10 @@
         display: flex;
         align-items: center;
         gap: 0.5rem;
+    }
+
+    .error-message{
+        color:red;
+        margin-bottom:50px;
     }
 </style>

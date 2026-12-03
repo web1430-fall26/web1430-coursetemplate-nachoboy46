@@ -55,20 +55,26 @@
       currentStep.value--;
     }
   }
+
+  function restart(){
+    appData.value = ([{},[],[]]);
+    currentStep.value = 1;
+  }
 </script>
 
 <template>
-  <Step1 v-if="currentStep === 1" @next="nextStep" @back="backStep"/>
-  <Step2 v-else-if="currentStep === 2" @next="nextStep" @back="backStep"/>
-  <Step3 v-else-if="currentStep === 3" @next="nextStep" @back="backStep"/>
+  <Step1 v-if="currentStep === 1" @next="nextStep" @back="backStep"
+    :savedData="appData[0]"/>
+  <Step2 v-else-if="currentStep === 2" @next="nextStep" @back="backStep"
+    :savedData="appData[1]"/>
+  <Step3 v-else-if="currentStep === 3" @next="nextStep" @back="backStep"
+    :savedData="appData[2]"/>
   <ReviewStep v-else-if="currentStep === 4" @next="nextStep" @back="backStep"
-  :stepOneData="appData[0]"
-  :stepTwoData="appData[1]"
-  :stepThreeData="appData[2]"/>
-  <SuccessView v-else-if="currentStep===5" @back="backStep"
-  :stepOneData="appData[0]"
-  :stepTwoData="appData[1]"
-  :stepThreeData="appData[2]"/>
+    :stepOneData="appData[0]"
+    :stepTwoData="appData[1]"
+    :stepThreeData="appData[2]"/>
+  <SuccessView v-else-if="currentStep===5" @next="restart"
+  :stepOneData="appData[0]"/>
   
   
   <!-- <Step1 @new-data="addStepOneData" @error="addStepOneData"/>
@@ -98,8 +104,5 @@
     justify-content: center;
   }
   
-  .error-message{
-    color:red;
-    margin-bottom:50px;
-  }
+
 </style>

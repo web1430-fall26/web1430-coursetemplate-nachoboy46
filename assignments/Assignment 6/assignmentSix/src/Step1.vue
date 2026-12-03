@@ -1,13 +1,19 @@
 <script setup>
     import {ref} from "vue";
 
-    const nameInput = ref("");
-    const emailInput = ref("");
-    const detailsInput = ref("");
+    const props = defineProps({
+        savedData: Object
+    });
+
+    const nameInput = ref(props.savedData.name ?? "");
+    const emailInput = ref(props.savedData.email ?? "");
+    const detailsInput = ref(props.savedData.details ?? "");
 
     const errorMessage = ref("");
 
     const emit = defineEmits(["next","back"]);
+
+    
 
     function validateData(){
         if(nameInput.value.trim().length === 0){
@@ -56,7 +62,7 @@
         <input id="emailInput" type="text" v-model="emailInput" placeholder="example@mail.com">
         <label for="detailsInput">What're some things we should know about you?</label>
         <input id="detailsInput" type="text" v-model="detailsInput" placeholder="details">
-        <span>{{ errorMessage }}</span>
+        <span class="error-message">{{ errorMessage }}</span>
         <br>
         <button id="stepOneSubmitButton" type="submit">Submit</button>
         <br>
@@ -67,5 +73,8 @@
 </template>
 
 <style scoped>
-    
+    .error-message{
+        color:red;
+        margin-bottom:50px;
+    }
 </style>

@@ -1,7 +1,11 @@
 <script setup>
     import {ref} from "vue";
 
-    const interests = ref([]);
+    const props = defineProps({
+        savedData: Array
+    });
+
+    const interests = ref([...props.savedData]); //... imporant
 
     const errorMessage = ref("");
 
@@ -57,7 +61,7 @@
             <input type="checkbox" value="Cybersecurity" v-model="interests">
             Cybersecurity
         </label>
-        <span>{{ errorMessage }}</span>
+        <span class = "error-message">{{ errorMessage }}</span>
         <br>
         <button id="stepTwoButton" type="submit">Submit</button>
         <br>
@@ -66,3 +70,10 @@
         <button id="stepTwoBackButton" type="submit">Back</button>
     </form>
 </template>
+
+<style scoped>
+    .error-message{
+        color:red;
+        margin-bottom:50px;
+    }
+</style>

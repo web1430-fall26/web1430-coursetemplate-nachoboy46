@@ -10,8 +10,23 @@
     });
 
     const stepTwoReadable = computed(
+        function(){
+            const selectedInterests = props.stepTwoData;
+            const intersetsText = selectedInterests.join(", ");
+            return intersetsText;
+        }
         
-    )
+    );
+
+    const stepThreeReadable = computed(
+        function () {
+            const selectedTimes = props.stepThreeData;
+            const timesText = selectedTimes.join(", ");
+            return timesText;
+        }
+    );
+
+
 
 
     function goBack(){
@@ -31,9 +46,9 @@
         <span>Email: {{ stepOneData.email }}</span>
         <span>Details: {{ stepOneData.details }}</span>
 
-        <span>Interests: {{stepTwoData }}</span>
+        <span>Interests: {{stepTwoReadable}}</span>
 
-        <span>Available times: {{ stepThreeData}}</span>
+        <span>Available times: {{ stepThreeReadable}}</span>
 
 
         <button id="stepOneSubmitButton" type="submit" @submit.prevent="submitData">Submit</button>
