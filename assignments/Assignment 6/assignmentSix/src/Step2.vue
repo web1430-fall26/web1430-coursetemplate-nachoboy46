@@ -36,7 +36,7 @@
 
 <template>
     <form id="stepTwoForm" @submit.prevent="submitData">
-        <h2>What are your interests?</h2>
+        <h2 tabindex="-1">What are your interests?</h2>
         <label>
             <input type="checkbox" value="Poetry" v-model="interests">
             Poetry

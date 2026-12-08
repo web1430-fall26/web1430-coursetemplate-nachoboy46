@@ -1,7 +1,7 @@
 <script setup>
-    import {ref} from "vue";
-    const currentStep = ref(0);
-
+    const props = defineProps({
+        currentStep: Number
+    });
 </script>
 
 <template>

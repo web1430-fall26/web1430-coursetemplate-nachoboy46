@@ -55,7 +55,7 @@
 
 <template>
     <form id="stepOneForm" @submit.prevent="submitData">
-        <h2>Personal Information</h2>
+        <h2 tabindex="-1">Personal Information</h2>
         <label for="nameInput">Enter your name</label>
         <input id="nameInput" type="text" v-model="nameInput" placeholder="Full name">
         <label for="emailInput">Enter your email</label>

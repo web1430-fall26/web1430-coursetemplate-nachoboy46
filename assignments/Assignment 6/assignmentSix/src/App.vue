@@ -1,7 +1,7 @@
 <script setup>
   //import HelloWorld from './components/HelloWorld.vue'
-  import {ref} from "vue";
-  // import StepIndicator from './StepIndicator.vue';
+  import {nextTick, ref} from "vue";
+  import StepIndicator from './StepIndicator.vue';
   import Step1 from './Step1.vue';
   import Step2 from './Step2.vue';
   import Step3 from './Step3.vue';
@@ -43,26 +43,37 @@
   const currentStep = ref(1);
   const appData = ref([{},[],[]]);
 
-  function nextStep(data){
-    //if(data){
-      appData.value[currentStep.value-1]=data;
-      currentStep.value++;
-    //}
+  async function moveFocusToHeading(){
+    await nextTick();
+    document.querySelector("h2[tabindex=-1]")?.focus(); //focuses on any h2 header with a tab focus, if one exists in the moment
   }
 
-  function backStep(){
+  async function nextStep(data){
+    appData.value[currentStep.value-1]=data;
+    currentStep.value++;
+    await moveFocusToHeading();
+  }
+
+  async function backStep(){
     if (currentStep.value > 1){
       currentStep.value--;
+      await moveFocusToHeading();
     }
   }
 
-  function restart(){
+  async function restart(){
     appData.value = ([{},[],[]]);
     currentStep.value = 1;
+    await moveFocusToHeading();
   }
 </script>
 
 <template>
+  <p arie-live="polite" class="sr-only"> <!-- sr only means screen reader only -->
+    step {{ currentStep }} of 5
+  </p>
+  <StepIndicator
+    :currentStep="currentStep"/>
   <Step1 v-if="currentStep === 1" @next="nextStep" @back="backStep"
     :savedData="appData[0]"/>
   <Step2 v-else-if="currentStep === 2" @next="nextStep" @back="backStep"

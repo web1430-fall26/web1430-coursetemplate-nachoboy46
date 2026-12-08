@@ -36,7 +36,7 @@
 
 <template>
     <form id="stepThreeForm" @submit.prevent="submitData">
-        <h2>What times are you available?</h2>
+        <h2 tabindex="-1">What times are you available?</h2>
         <section class="day-grouping">
             <h3>Mondays</h3>
             <label>

@@ -40,7 +40,7 @@
 
 <template>
     <form id="reviewStepForm" @submit.prevent="submitData">
-        <h2>Does all this information look correct?</h2>
+        <h2 tabindex="-1">Does all this information look correct?</h2>
 
         <span>Name: {{ stepOneData.name }}</span>
         <span>Email: {{ stepOneData.email }}</span>
