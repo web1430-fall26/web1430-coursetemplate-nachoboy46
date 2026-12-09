@@ -38,12 +38,13 @@
     <form id="stepThreeForm" @submit.prevent="submitData">
         <h2 tabindex="-1">What times are you available?</h2>
         <fieldset
+            @keydown.enter.prevent
             id="availabilityGroup"
             :aria-invalid="errorMessage ? 'true' : 'false'"
             :aria-describedby="errorMessage ? 'availabilityError' : undefined"
         >
             <legend>Select at least one item</legend>
-            
+
             <section class="day-grouping">
                 <h3>Mondays</h3>
                 <label>

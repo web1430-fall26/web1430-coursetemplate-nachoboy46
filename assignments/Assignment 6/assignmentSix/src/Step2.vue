@@ -39,6 +39,7 @@
         <h2 tabindex="-1">What are your interests?</h2>
         <fieldset
             id="interestsGroup"
+            @keydown.enter.prevent
             :aria-invalid="errorMessage ? 'true' : 'false'"
             :aria-describedby="errorMessage ? 'interestsError' : undefined"
         >
