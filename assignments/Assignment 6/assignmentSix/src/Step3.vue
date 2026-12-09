@@ -37,89 +37,96 @@
 <template>
     <form id="stepThreeForm" @submit.prevent="submitData">
         <h2 tabindex="-1">What times are you available?</h2>
-        <section class="day-grouping">
-            <h3>Mondays</h3>
-            <label>
-                Monday mornings
-                <input type="checkbox" value="Monday Morning" v-model="availabilities">
-            </label>
-            <label>
-                Monday afternoon
-                <input type="checkbox" value="Monday Afternoon" v-model="availabilities">
-            </label>
-            <label>
-                Monday evening
-                <input type="checkbox" value="Monday Evening" v-model="availabilities">
-            </label>
-        </section>
+        <fieldset
+            id="availabilityGroup"
+            :aria-invalid="errorMessage ? 'true' : 'false'"
+            :aria-describedby="errorMessage ? 'availabilityError' : undefined"
+        >
+            <legend>Select at least one item</legend>
+            
+            <section class="day-grouping">
+                <h3>Mondays</h3>
+                <label>
+                    Monday mornings
+                    <input type="checkbox" value="Monday Morning" v-model="availabilities">
+                </label>
+                <label>
+                    Monday afternoon
+                    <input type="checkbox" value="Monday Afternoon" v-model="availabilities">
+                </label>
+                <label>
+                    Monday evening
+                    <input type="checkbox" value="Monday Evening" v-model="availabilities">
+                </label>
+            </section>
 
-        <section class="day-grouping">
-            <h3>Tuesdays</h3>
-            <label>
-                Tuesday mornings
-                <input type="checkbox" value="Tuesday Morning" v-model="availabilities">
-            </label>
-            <label>
-                Tuesday afternoon
-                <input type="checkbox" value="Tuesday Afternoon" v-model="availabilities">
-            </label>
-            <label>
-                Tuesday evening
-                <input type="checkbox" value="Tuesday Evening" v-model="availabilities">
-            </label>
-        </section>
+            <section class="day-grouping">
+                <h3>Tuesdays</h3>
+                <label>
+                    Tuesday mornings
+                    <input type="checkbox" value="Tuesday Morning" v-model="availabilities">
+                </label>
+                <label>
+                    Tuesday afternoon
+                    <input type="checkbox" value="Tuesday Afternoon" v-model="availabilities">
+                </label>
+                <label>
+                    Tuesday evening
+                    <input type="checkbox" value="Tuesday Evening" v-model="availabilities">
+                </label>
+            </section>
 
-        <section class="day-grouping">
-            <h3>Wednesdays</h3>
-            <label>
-                Wednesday mornings
-                <input type="checkbox" value="Wednesday Morning" v-model="availabilities">
-            </label>
-            <label>
-                Wednesday afternoon
-                <input type="checkbox" value="Wednesday Afternoon" v-model="availabilities">
-            </label>
-            <label>
-                Wednesday evening
-                <input type="checkbox" value="Wednesday Evening" v-model="availabilities">
-            </label>
-        </section>
+            <section class="day-grouping">
+                <h3>Wednesdays</h3>
+                <label>
+                    Wednesday mornings
+                    <input type="checkbox" value="Wednesday Morning" v-model="availabilities">
+                </label>
+                <label>
+                    Wednesday afternoon
+                    <input type="checkbox" value="Wednesday Afternoon" v-model="availabilities">
+                </label>
+                <label>
+                    Wednesday evening
+                    <input type="checkbox" value="Wednesday Evening" v-model="availabilities">
+                </label>
+            </section>
 
-        <section class="day-grouping">
-            <h3>Thursdays</h3>
-            <label>
-                Thursday mornings
-                <input type="checkbox" value="Thursday Morning" v-model="availabilities">
-            </label>
-            <label>
-                Thursday afternoon
-                <input type="checkbox" value="Thursday Afternoon" v-model="availabilities">
-            </label>
-            <label>
-                Thursday evening
-                <input type="checkbox" value="Thursday Evening" v-model="availabilities">
-            </label>
-        </section>
+            <section class="day-grouping">
+                <h3>Thursdays</h3>
+                <label>
+                    Thursday mornings
+                    <input type="checkbox" value="Thursday Morning" v-model="availabilities">
+                </label>
+                <label>
+                    Thursday afternoon
+                    <input type="checkbox" value="Thursday Afternoon" v-model="availabilities">
+                </label>
+                <label>
+                    Thursday evening
+                    <input type="checkbox" value="Thursday Evening" v-model="availabilities">
+                </label>
+            </section>
 
-        <section class="day-grouping">
-            <h3>Fridays</h3>
-            <label>
-                Friday mornings
-                <input type="checkbox" value="Friday Morning" v-model="availabilities">
-            </label>
-            <label>
-                Friday afternoon
-                <input type="checkbox" value="Friday Afternoon" v-model="availabilities">
-            </label>
-            <label>
-                Friday evening
-                <input type="checkbox" value="Friday Evening" v-model="availabilities">
-            </label>
-        </section>
+            <section class="day-grouping">
+                <h3>Fridays</h3>
+                <label>
+                    Friday mornings
+                    <input type="checkbox" value="Friday Morning" v-model="availabilities">
+                </label>
+                <label>
+                    Friday afternoon
+                    <input type="checkbox" value="Friday Afternoon" v-model="availabilities">
+                </label>
+                <label>
+                    Friday evening
+                    <input type="checkbox" value="Friday Evening" v-model="availabilities">
+                </label>
+            </section>
+        </fieldset>
 
 
-
-        <span class="error-message">{{ errorMessage }}</span>
+        <span id="availabilityError" class="error-message">{{ errorMessage }}</span>
         <br>
         <button id="stepTwoButton" type="submit">Submit</button>
         <br>

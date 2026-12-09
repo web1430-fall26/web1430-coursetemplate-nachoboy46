@@ -9,28 +9,36 @@
     const emailInput = ref(props.savedData.email ?? "");
     const detailsInput = ref(props.savedData.details ?? "");
 
-    const errorMessage = ref("");
+    const nameError = ref("");
+    const emailError = ref("");
+    const detailsError = ref("");
 
     const emit = defineEmits(["next","back"]);
 
     
 
     function validateData(){
-        if(nameInput.value.trim().length === 0){
-            errorMessage.value = "Name cannot be empty";
+        if(nameInput.value.trim().length === 0){ 
+            nameError.value = "Name cannot be empty";
             return false;
+        } else {
+            nameError.value = "";
         }
         if(emailInput.value.trim().length === 0){
-            errorMessage.value = "Email cannot be empty";
+            emailError.value = "Email cannot be empty";
             return false;
         }
         if(!emailInput.value.includes("@") || !emailInput.value.includes(".")){
-            errorMessage.value = "Invalid email";
+            emailError.value = "Invalid email";
             return false;
+        } else {
+            emailError.value = "";
         }
         if(detailsInput.value.trim().length === 0){
-            errorMessage.value = "Details cannot be empty";
+            detailsError.value = "Details cannot be empty";
             return false;
+        } else {
+            detailsError.value = "";
         }
         return true;
     }
@@ -40,7 +48,6 @@
             return;
         }
 
-        errorMessage.value="";
         emit("next",{
             name:nameInput.value,
             email:emailInput.value,
@@ -57,12 +64,15 @@
     <form id="stepOneForm" @submit.prevent="submitData">
         <h2 tabindex="-1">Personal Information</h2>
         <label for="nameInput">Enter your name</label>
-        <input id="nameInput" type="text" v-model="nameInput" placeholder="Full name">
+        <input id="nameInput" type="text" v-model="nameInput" placeholder="Full name" :aria-invalid="nameError ? 'true' : 'false'" :aria-describedby="nameError ? 'nameError' : undefined">
+        <span id="nameError" class="error-message">{{ nameError }}</span>
         <label for="emailInput">Enter your email</label>
-        <input id="emailInput" type="text" v-model="emailInput" placeholder="example@mail.com">
+        <input id="emailInput" type="text" v-model="emailInput" placeholder="example@mail.com" :aria-invalid="emailError ? 'true' : 'false'" :aria-describedby="emailError ? 'emailError' : undefined">
+        <span id="emailError" class="error-message">{{ emailError }}</span>
         <label for="detailsInput">What're some things we should know about you?</label>
-        <input id="detailsInput" type="text" v-model="detailsInput" placeholder="details">
-        <span class="error-message">{{ errorMessage }}</span>
+        <input id="detailsInput" type="text" v-model="detailsInput" placeholder="details" :aria-invalid="detailsError ? 'true' : 'false'" :aria-describedby="detailsError ? 'detailsError' : undefined">
+        <span id="detailsError" class="error-message">{{ detailsError }}</span>
+        
         <br>
         <button id="stepOneSubmitButton" type="submit">Submit</button>
         <br>

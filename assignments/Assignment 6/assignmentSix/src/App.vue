@@ -69,11 +69,13 @@
 </script>
 
 <template>
-  <p arie-live="polite" class="sr-only"> <!-- sr only means screen reader only -->
-    step {{ currentStep }} of 5
+  <p aria-live="polite" v-if="currentStep <= 4" class="sr-only"> <!-- sr only means screen reader only -->
+    step {{ currentStep }} of 4
   </p>
   <StepIndicator
-    :currentStep="currentStep"/>
+    v-if="currentStep <= 4"
+    :currentStep="currentStep"
+    :totalSteps="4"/>
   <Step1 v-if="currentStep === 1" @next="nextStep" @back="backStep"
     :savedData="appData[0]"/>
   <Step2 v-else-if="currentStep === 2" @next="nextStep" @back="backStep"
@@ -115,5 +117,16 @@
     justify-content: center;
   }
   
+  .sr-only{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+  }
 
 </style>

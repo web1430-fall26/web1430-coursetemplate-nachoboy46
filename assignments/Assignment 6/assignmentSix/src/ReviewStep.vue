@@ -41,17 +41,24 @@
 <template>
     <form id="reviewStepForm" @submit.prevent="submitData">
         <h2 tabindex="-1">Does all this information look correct?</h2>
+        <dl>
+            <dt>Name</dt>
+            <dd>{{ stepOneData.name }}</dd>
 
-        <span>Name: {{ stepOneData.name }}</span>
-        <span>Email: {{ stepOneData.email }}</span>
-        <span>Details: {{ stepOneData.details }}</span>
+            <dt>Email</dt>
+            <dd>{{ stepOneData.email }}</dd>
 
-        <span>Interests: {{stepTwoReadable}}</span>
+            <dt>Details</dt>
+            <dd>{{ stepOneData.details }}</dd>
 
-        <span>Available times: {{ stepThreeReadable}}</span>
+            <dt>Interests</dt>
+            <dd>{{ stepTwoReadable }}</dd>
 
+            <dt>Available times</dt>
+            <dd>{{ stepThreeReadable }}</dd>
+        </dl>
 
-        <button id="stepOneSubmitButton" type="submit" @submit.prevent="submitData">Submit</button>
+        <button id="stepOneSubmitButton" type="submit" @submit.prevent="submitData">Confirm registration</button>
         <br>
     </form>
     <form id="reviewStepBackForm" @submit.prevent="goBack">
@@ -60,5 +67,7 @@
 </template>
 
 <style scoped>
-    
+    dt{
+        color: white;
+    }
 </style>

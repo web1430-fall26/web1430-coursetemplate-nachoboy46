@@ -1,0 +1,4 @@
+1. I stored the data in app.vue, so because it needs to be reaccessed on the click of the back button, and I thought. the most intuitive way to do that was to reload the data when the back button was clicked.
+2. In this project, I used computed to change the data from a list with brackets and whatnot into a readable format.
+3. For handling keyboard focus I gave each header a tabindex of -1 so they wouldn't be selected when that component wasn't loaded, but so that my code could make them be selected when the user needed to use it (ie when it was loaded)
+4. I think the thing that suprised me the most was all the little quality of life things it has. Like @submit.prevent is great, because then I don't have to write prent default over and over. And also just the uniformity between how props and emits are defined, it's very pretty.

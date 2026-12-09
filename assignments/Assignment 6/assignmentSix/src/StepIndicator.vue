@@ -1,9 +1,10 @@
 <script setup>
     const props = defineProps({
-        currentStep: Number
+        currentStep: Number,
+        totalSteps: Number
     });
 </script>
 
 <template>
-    <span>You are currently on step {{ currentStep }}</span>
+    <span aria-label="Form progress">Step {{currentStep}} of {{totalSteps}}</span>
 </template>
