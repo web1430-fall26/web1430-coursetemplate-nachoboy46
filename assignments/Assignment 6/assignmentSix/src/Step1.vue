@@ -63,6 +63,7 @@
 <template>
     <form id="stepOneForm" @submit.prevent="submitData">
         <h2 tabindex="-1">Personal Information</h2>
+        <span>test</span>
         <label for="nameInput">Enter your name</label>
         <input id="nameInput" type="text" v-model="nameInput" placeholder="Full name" :aria-invalid="nameError ? 'true' : 'false'" :aria-describedby="nameError ? 'nameError' : undefined">
         <span id="nameError" class="error-message">{{ nameError }}</span>
