@@ -103,13 +103,13 @@ export function initNewDeckForm(deckForm){
 }
 
 export function initDeckDropdown(deckDropdown){
-    const decks = getDecks();
-    const deckNames = decks.keys();
-    deckNames.forEach(function (deckName){
-        document.createElement("option");
-    });
+    for(const deckName of getDecks().keys()){
+        const newDeckOption = document.createElement("option");
+        newDeckOption.value=deckName;
+        newDeckOption.textContent=deckName;
+        deckDropdown.appendChild(newDeckOption);
+    }
     deckDropdown.addEventListener("change", function(event){
-        const deckName = event.target.value;
-        renderDeck(deckName);
+        renderDeck(event.target.value);
     });
 }

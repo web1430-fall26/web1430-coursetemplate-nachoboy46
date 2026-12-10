@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>projecttwovite</title>
+    <script type="module" crossorigin src="/assets/index-i4FKThJy.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DY56loW4.css">
+  </head>
+  <body>
+    <div id="app">
+      <section class="tab-buttons-section">
+        <button class="tab-button" id="tab-button-1" aria-selected="true" aria-controls="cards-tab">Search Cards</button>
+        <button class="tab-button" id="tab-button-2" aria-selected="false" aria-controls="decks-tab">View Decks</button>
+      </section>
+
+      <section class="tabs-section">
+
+        <section class="tab" id="cards-tab" aria-hidden="false">
+          <form role="search" action="/search" method="GET" class="search-form">
+            <input class="searchbar" type="search">
+            <button type="submit" class="search-button">Search</button>
+          </form>
+      
+          <section class="card-results-region"></section>
+        </section>
+
+        <section class="tab" id="decks-tab" aria-hidden="true" hidden>
+          <form id="deck-form">
+            <input type="text" id="deck-name-input" placeholder="Add a new deck name">
+            <button type="submit" class="input-button">Submit name</button>
+          </form>
+          <form id="deckSelector">
+            <label for="deckDropdown">Select a deck to load</label>
+            <select name="deckDropdown" id = "deckDropdown">
+              <option value="">Select...</option>
+            </select>
+          </form>
+          <br>
+          <section class="deck-results-region"></section>
+        </section>
+      </section>
+    </div>
+  </body>
+</html>

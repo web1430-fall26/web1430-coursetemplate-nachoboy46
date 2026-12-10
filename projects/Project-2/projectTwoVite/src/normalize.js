@@ -33,3 +33,17 @@ export async function normalizeCardData(rawData){
     return cards;
 }
 
+export async function normalizeSingleCard(rawData){
+    return {
+        id:rawData.id,
+        name:rawData.name,
+        printing:rawData.set,
+        text:rawData.oracle_text,
+        colors:rawData.color_identity,
+        cost:rawData.mana_cost,
+        art:rawData.image_uris?.normal, //question mark is protection for if it has multiple faces
+        type:rawData.type_line,
+        };
+
+}
+

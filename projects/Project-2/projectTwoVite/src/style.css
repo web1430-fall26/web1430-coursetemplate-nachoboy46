@@ -9,12 +9,39 @@ section{
     align-items: stretch;
 }
 
+.tab{
+    flex-direction: column;
+    align-items: center;
+}
+
+#decks-tab > form{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: min(100% - 30px, 500px);
+}
+
+.deck-results-region{
+    width: 100%;
+}
+
+.deck{
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+}
+
 img{
     width:250px;
     border-radius: 10px;
 }
 
-.mtg-card{
+.mtg-card, .mtg-deck-card{
     display: flex;
     flex-direction: column;
     align-items: center;
