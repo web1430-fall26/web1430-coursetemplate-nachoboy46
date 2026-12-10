@@ -32,3 +32,4 @@ export async function normalizeCardData(rawData){
 
     return cards;
 }
+

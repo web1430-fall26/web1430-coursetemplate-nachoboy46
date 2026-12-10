@@ -1,4 +1,6 @@
-import { getDecks } from "./state";
+import { getDecks, fetchDeck } from "./state";
+import { fetchCardFromID } from "./api";
+import { normalizeCardData } from "./normalize";
 
 export function showLoading() {
     const resultsRegion = document.querySelector(".card-results-region");
@@ -17,9 +19,12 @@ export function showError(message) {
     resultsRegion.appendChild(errorMessage);
 }
 
+
+
 export function renderCard(cardObject){
     const cardEl = document.createElement("article");
     cardEl.className = "mtg-card";
+    cardEl.dataset.cardID = cardObject.id;
 
     const nameEl = document.createElement("h2");
     nameEl.className = "mtg-card-name";
@@ -88,5 +93,35 @@ export function renderCard(cardObject){
     });
     cardEl.appendChild(deckDropdownEl);
 
+    const addButtonEl = document.createElement("button");
+    addButtonEl.className="mtg-card-deck-add-button";
+    addButtonEl.innerText="Add to deck";
+    cardEl.appendChild(addButtonEl);
+
+    const errorMessageEl = document.createElement("span");
+    errorMessageEl.className="mtg-card-error-message";
+    errorMessageEl.innerText="Please select a deck";
+    errorMessageEl.hidden = true;
+    errorMessageEl.setAttribute("aria-hidden","true");
+    cardEl.appendChild(errorMessageEl);
+
     return cardEl;
 }
+
+export function renderDeck(deckName){
+    const deck = document.createElement("article");
+    deck.className = "deck";
+    const deckResultsRegion = document.querySelector(".deck-results-region");
+    deckResultsRegion.innerText="";
+    if(deckName === ""){
+        return;
+    }
+    deckList = fetchDeck(deckName);
+    deckList.forEach(function(cardID){
+        const cardData = fetchCardFromID(cardID);
+        const cardDataNormalized = normalizeCardData(cardData);
+        deck.appendChild(renderCard(cardDataNormalized));
+    });
+    deckResultsRegion.appendChild(deck);
+}
+

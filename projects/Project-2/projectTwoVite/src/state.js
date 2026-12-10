@@ -53,4 +53,7 @@ export function removeFromDeck(deckName,cardID){
     saveDecks();
 }
 
-
+export function fetchDeck(deckName){
+    loadDecks();
+    return decks[deckName];
+}

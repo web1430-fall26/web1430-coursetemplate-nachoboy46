@@ -1,7 +1,29 @@
-import { fetchCardFromID,fetchCardsByQuery } from "./api";
+import { fetchCardsByQuery } from "./api";
 import { normalizeCardData } from "./normalize";
-import { renderCard, showLoading, showError } from "./render";
-import { createNewDeck } from "./state";
+import { renderCard, showLoading, showError, renderDeck } from "./render";
+import { getDecks, createNewDeck, addToDeck } from "./state";
+
+export function initCardAddButtons(resultsRegion){
+    resultsRegion.addEventListener("click", function(event){
+        const addDeckButton = event.target.closest(".mtg-card");
+        if(!addDeckButton){
+            return;
+        }
+        const card = addDeckButton.closest(".mtg-card");
+        const deckValue = card.querySelector(".mtg-card-deck-dropdown").value;
+        const errorMessage = card.querySelector(".mtg-card-error-message");
+        if(deckValue != ""){
+            errorMessage.hidden = true;
+            errorMessage.setAttribute("aria-hidden", "true");
+            console.log(deckValue, card.dataset.cardID);
+            addToDeck(deckValue, card.dataset.cardID);
+        } else {
+            errorMessage.hidden = false;
+            errorMessage.setAttribute("aria-hidden", "false");
+        }
+       
+    });
+}
 
 export function initSearchForm(searchForm){
     searchForm.addEventListener("submit", async function(event){
@@ -72,5 +94,22 @@ export function initNewDeckForm(deckForm){
         }
         createNewDeck(deckName);
         deckInput.value = "";
+        const deckDropdown = document.getElementById("deckDropdown");
+        const newDeckOption = document.createElement("option");
+        newDeckOption.setAttribute("value",deckName);
+        newDeckOption.innerText=deckName;
+        deckDropdown.appendChild(newDeckOption);
+    });
+}
+
+export function initDeckDropdown(deckDropdown){
+    const decks = getDecks();
+    const deckNames = decks.keys();
+    deckNames.forEach(function (deckName){
+        document.createElement("option");
+    });
+    deckDropdown.addEventListener("change", function(event){
+        const deckName = event.target.value;
+        renderDeck(deckName);
     });
 }
