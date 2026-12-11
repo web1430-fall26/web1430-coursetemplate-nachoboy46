@@ -1,6 +1,7 @@
-import { getDecks, fetchDeck } from "./state";
-import { fetchCardFromID } from "./api";
-import { normalizeSingleCard } from "./normalize";
+import { getDecks, fetchDeck, getCardCountFromDeck } from "./state";
+import { fetchCardFromID, fetchCardsByQuery } from "./api";
+import { normalizeSingleCard, normalizeCardData } from "./normalize";
+import { deckDropdown } from "./const";
 
 export function showLoading() {
     const resultsRegion = document.querySelector(".card-results-region");
@@ -18,8 +19,6 @@ export function showError(message) {
     errorMessage.innerText = message;
     resultsRegion.appendChild(errorMessage);
 }
-
-
 
 export function renderCard(cardObject){
     const cardEl = document.createElement("article");
@@ -63,36 +62,6 @@ export function renderCard(cardObject){
     textEl.innerText = cardObject.text;
     cardEl.appendChild(textEl);
 
-    // const dropdownEl = document.createElement("select");
-    // dropdownEl.className="mtg-card-printing-dropdown";
-
-
-    // cardObject.printings.forEach(function (printing){
-    //     const option = document.createElement("option");
-    //     option.textContent=`${printing.set_name}`;
-    //     option.value = printing.id;
-    //     dropdownEl.appendChild(option);
-    // });
-    // dropdownEl.value=cardObject.id; //selects current printing as starting dropdown
-
-    //cardEl.appendChild(dropdownEl);
-
-    const deckDropdownEl = document.createElement("select");
-    deckDropdownEl.className="mtg-card-deck-dropdown";
-    const noDeckOption = document.createElement("option");
-    noDeckOption.textContent="No deck selected";
-    noDeckOption.value="";
-    deckDropdownEl.appendChild(noDeckOption);
-    const decks = getDecks();
-    let deckNames = decks.keys();
-    deckNames.forEach(function(name){
-        const option = document.createElement("option");
-        option.textContent=`${name}`;
-        option.value = name;
-        deckDropdownEl.appendChild(option);
-    });
-    cardEl.appendChild(deckDropdownEl);
-
     const addButtonEl = document.createElement("button");
     addButtonEl.className="mtg-card-deck-add-button";
     addButtonEl.innerText="Add to deck";
@@ -104,6 +73,14 @@ export function renderCard(cardObject){
     errorMessageEl.hidden = true;
     errorMessageEl.setAttribute("aria-hidden","true");
     cardEl.appendChild(errorMessageEl);
+
+    const cardCountEl = document.createElement("span");
+    cardCountEl.className="mtg-card-count";
+    let cardCount = getCardCountFromDeck(deckDropdown.value, cardObject.id);
+    cardCountEl.textContent=`Your deck contains ${cardCount} copies of this card`;
+    //cardCountEl.hidden = true;
+    //cardCountEl.setAttribute("aria-hidden","true");
+    cardEl.appendChild(cardCountEl);
 
     return cardEl;
 }
@@ -151,6 +128,21 @@ function renderDeckCard(cardObject){
     cardEl.appendChild(textEl);
 
     return cardEl;
+}
+
+export async function renderCards(resultsRegion){
+    try{
+        const searchInput = document.querySelector(".searchbar");
+        const query = searchInput.value;
+        const rawData = await fetchCardsByQuery(query);
+        const normalizedData = await normalizeCardData(rawData);
+        resultsRegion.textContent="";
+        normalizedData.forEach(function(card){
+            resultsRegion.appendChild(renderCard(card));
+        });
+    } catch(error){
+        showError(error);
+    }
 }
 
 export function renderDeck(deckName){

@@ -57,3 +57,13 @@ export function fetchDeck(deckName){
     loadDecks();
     return decks.get(deckName);
 }
+
+export function getCardCountFromDeck(deckName, cardID){
+    const deck = fetchDeck(deckName);
+    if(!deck){
+        return 0;
+    }
+    return deck.filter(function(_cardID){
+        return _cardID === cardID;
+    }).length;
+}
