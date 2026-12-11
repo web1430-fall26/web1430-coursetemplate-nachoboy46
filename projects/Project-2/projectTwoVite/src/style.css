@@ -65,13 +65,6 @@ img{
     border-radius: 10px;
 }
 
-.full-card{
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
-}
-
 .tab[hidden] {
   display: none;
 }
@@ -102,4 +95,17 @@ img{
     flex-direction: column;
     align-items: flex-start;
     width: 100vw;
+}
+
+.mtg-card-preview {
+    position: relative;
+}
+
+.mtg-full-card {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 12px); /* place it just to the preview's right */
+    z-index: 1;
+
+    
 }
