@@ -13,6 +13,15 @@
         <button class="tab-button" id="tab-button-2" aria-selected="false" aria-controls="decks-tab">View Decks</button>
       </section>
 
+      <section class="deck-select-section">
+        <form id="deckSelector">
+          <label for="deckDropdown">Select a deck to load</label>
+          <select name="deckDropdown" id = "deckDropdown">
+            <option value="">Select...</option>
+          </select>
+        </form>
+      </section>
+      
       <section class="tabs-section">
 
         <section class="tab" id="cards-tab" aria-hidden="false">
@@ -25,17 +34,11 @@
         </section>
 
         <section class="tab" id="decks-tab" aria-hidden="true" hidden>
+          <button id="delete-deck-button">Delete Deck</button>
           <form id="deck-form">
             <input type="text" id="deck-name-input" placeholder="Add a new deck name">
             <button type="submit" class="input-button">Submit name</button>
           </form>
-          <form id="deckSelector">
-            <label for="deckDropdown">Select a deck to load</label>
-            <select name="deckDropdown" id = "deckDropdown">
-              <option value="">Select...</option>
-            </select>
-          </form>
-          <br>
           <section class="deck-results-region"></section>
         </section>
       </section>

@@ -1,5 +1,6 @@
-import { renderCards, showLoading, renderDeck } from "./render";
-import { getDecks, createNewDeck, addToDeck } from "./state";
+import { renderCards, showLoading, renderDeck, renderDropdown } from "./render";
+import { getDecks, createNewDeck, addToDeck, getCardCountFromDeck, deleteDeck } from "./state";
+import { deckDropdown } from "./const";
 
 export function initCardAddButtons(resultsRegion){
     resultsRegion.addEventListener("click", function(event){
@@ -18,6 +19,9 @@ export function initCardAddButtons(resultsRegion){
             errorMessage.hidden = false;
             errorMessage.setAttribute("aria-hidden", "false");
         }
+
+        const cardCount = getCardCountFromDeck(deckValue, card.dataset.cardID);
+        card.querySelector(".mtg-card-count").textContent = `Your deck contains ${cardCount} copies of this card`;
     });
 }
 
@@ -25,8 +29,7 @@ export function initSearchForm(searchForm){
     searchForm.addEventListener("submit", async function(event){
         event.preventDefault();
         showLoading();
-        const resultsRegion = document.querySelector(".card-results-region");
-        renderCards(resultsRegion);
+        renderCards();
     });
 }
 
@@ -66,22 +69,51 @@ export function initNewDeckForm(deckForm){
         }
         createNewDeck(deckName);
         deckInput.value = "";
-        const deckDropdown = document.getElementById("deckDropdown");
-        const newDeckOption = document.createElement("option");
-        newDeckOption.setAttribute("value",deckName);
-        newDeckOption.innerText=deckName;
-        deckDropdown.appendChild(newDeckOption);
+        renderDropdown();
     });
 }
 
 export function initDeckDropdown(deckDropdown){
-    for(const deckName of getDecks().keys()){
-        const newDeckOption = document.createElement("option");
-        newDeckOption.value=deckName;
-        newDeckOption.textContent=deckName;
-        deckDropdown.appendChild(newDeckOption);
-    }
+    renderDropdown();
     deckDropdown.addEventListener("change", function(event){
-        renderDeck(event.target.value);
+        if(document.getElementById("cards-tab").getAttribute("aria-hidden") === "true"){
+            renderDeck(event.target.value);
+        } else {
+            renderCards();
+        }
+        
+    });
+}
+
+export function initDeleteDeckButton(deleteDeckButton){
+    deleteDeckButton.addEventListener("click", function(){
+        const deckName = deckDropdown.value;
+        if(deckName != ""){
+            deleteDeck(deckName);
+        }
+        renderDropdown();
+        renderDeck("");
+    });
+}
+
+export function initCardPreviews(deck){
+    deck.addEventListener("pointerover",function(event){
+        const preview = event.target.closest(".mtg-card-preview");
+        if(!preview || (event.relatedTarget && preview.contains(event.relatedTarget))){ //the part after the || just makes it so it doesn't go away if you hover over the full card
+            return;
+        }
+        const hiddenCard = preview.querySelector(".mtg-full-card");
+        hiddenCard.hidden = false;
+        hiddenCard.setAttribute("aria-hidden","false");
+    });
+
+    deck.addEventListener("pointerout",function(event){
+        const preview = event.target.closest(".mtg-card-preview");
+        if(!preview || (event.relatedTarget && preview.contains(event.relatedTarget))){
+            return;
+        }
+        const fullCard = preview.querySelector(".mtg-full-card");
+        fullCard.hidden = true;
+        fullCard.setAttribute("aria-hidden", "true");
     });
 }

@@ -16,7 +16,22 @@ function saveDecks(){
 
 export function createNewDeck(deckName){
     loadDecks();
-    decks.set(deckName,[]);
+    if(!decks.has(deckName)){
+        decks.set(deckName,[]);
+    } else {
+        throw new Error("Deck already exists");
+    }
+    
+    saveDecks();
+}
+
+export function deleteDeck(deckName){
+    loadDecks();
+    if(decks.has(deckName)){
+        decks.delete(deckName);
+    } else {
+        throw new Error("Deck does not exist");
+    }
     saveDecks();
 }
 

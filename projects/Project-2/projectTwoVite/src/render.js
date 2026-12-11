@@ -2,6 +2,7 @@ import { getDecks, fetchDeck, getCardCountFromDeck } from "./state";
 import { fetchCardFromID, fetchCardsByQuery } from "./api";
 import { normalizeSingleCard, normalizeCardData } from "./normalize";
 import { deckDropdown } from "./const";
+import { initCardPreviews } from "./events";
 
 export function showLoading() {
     const resultsRegion = document.querySelector(".card-results-region");
@@ -85,9 +86,9 @@ export function renderCard(cardObject){
     return cardEl;
 }
 
-function renderDeckCard(cardObject){
+function renderFullCard(cardObject){
     const cardEl = document.createElement("article");
-    cardEl.className = "mtg-deck-card";
+    cardEl.className = "mtg-full-card";
     cardEl.dataset.cardID = cardObject.id;
 
     const nameEl = document.createElement("h2");
@@ -130,8 +131,23 @@ function renderDeckCard(cardObject){
     return cardEl;
 }
 
-export async function renderCards(resultsRegion){
+export function renderDropdown(){
+    deckDropdown.innerText="";
+    const defaultOption = document.createElement("option");
+    defaultOption.innerText = ("Select...");
+    defaultOption.value = "";
+    deckDropdown.appendChild(defaultOption);
+    for(const deckName of getDecks().keys()){
+        const newDeckOption = document.createElement("option");
+        newDeckOption.value=deckName;
+        newDeckOption.textContent=deckName;
+        deckDropdown.appendChild(newDeckOption);
+    }
+}
+
+export async function renderCards(){
     try{
+        const resultsRegion = document.querySelector(".card-results-region");
         const searchInput = document.querySelector(".searchbar");
         const query = searchInput.value;
         const rawData = await fetchCardsByQuery(query);
@@ -143,6 +159,24 @@ export async function renderCards(resultsRegion){
     } catch(error){
         showError(error);
     }
+}
+
+export function renderCardPreview(cardObject){
+    const cardEl = document.createElement("article");
+    cardEl.className = "mtg-card-preview";
+    cardEl.dataset.cardID = cardObject.id;
+
+    const nameEl = document.createElement("span");
+    nameEl.className = "mtg-card-name";
+    nameEl.innerText = cardObject.name;
+    cardEl.appendChild(nameEl);
+
+    const fullCard = renderFullCard(cardObject);
+    fullCard.setAttribute("aria-hidden", "true");
+    fullCard.hidden = true;
+    cardEl.appendChild(fullCard);
+
+    return cardEl;
 }
 
 export function renderDeck(deckName){
@@ -157,7 +191,8 @@ export function renderDeck(deckName){
     deckList.forEach(async function(cardID){
         const cardData = await fetchCardFromID(cardID);
         const cardDataNormalized = await normalizeSingleCard(cardData);
-        deck.appendChild(renderDeckCard(cardDataNormalized));
+        deck.appendChild(renderCardPreview(cardDataNormalized));
     });
+    initCardPreviews(deck);
     deckResultsRegion.appendChild(deck);
 }
