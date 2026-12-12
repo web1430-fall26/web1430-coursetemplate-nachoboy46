@@ -1,5 +1,4 @@
 <script setup>
-    import { locationIsSaved } from './state';
     import Loader from "./loader.vue";
     import { displayWeather } from './api';
     import { onMounted, ref } from 'vue';
@@ -7,8 +6,6 @@
     const props = defineProps({
         location:Object
     });
-    props.savedLocation = locationIsSaved(props);
-
     function addFavoriteLocation(){
         emit("addFavoriteLocation",props.location);
     }

@@ -1,18 +1,25 @@
 <script setup>
-    import { getAllSaved } from './state';
+    import { getAllSaved } from './state.js';
     import LocationCard from './locationCard.vue';
     import {ref} from "vue";
 
-    const output = ref([])
+    const emit = defineEmits(["removeFavoriteLocation"]);
+    const savedLocations = ref([]);
+    const allSavedLocations = getAllSaved();
 
-    async function showSavedLocations(savedLocations){
-        let normalizedData = [];
-        (data.results ?? []).forEach(function(dataPiece){ //[] is in case there is no results
-        const location = normalizeLocation(dataPiece);
-        location.savedLocation=locationIsSaved(location);
-        normalizedData.push(location);
+    for (let i = 0; i < allSavedLocations.length; i++) {
+        const location = allSavedLocations[i];
+        if (location && location.id) {
+            savedLocations.value.push(location);
+        }
+    }
+
+    function removeFavoriteLocation(location) {
+        emit("removeFavoriteLocation", location);
+
+        savedLocations.value = savedLocations.value.filter(function (savedLocation) {
+            return savedLocation.id !== location.id; //removes if id matches
         });
-        output.value = normalizedData;
     }
 
 </script>
@@ -20,14 +27,16 @@
 
 
 <template>
-    <LocationCard
-      v-if="currentTab==='locationWeather'"
-      v-for="location in output"
+    <section id="favorite-locations">
+      <h2>Favorite Locations</h2>
+      <span v-if="savedLocations.length ===0">Try saving some locations first</span>
+      <LocationCard
+      v-for="location in savedLocations"
       :key="location.id"
       :location="location"
-      @addFavoriteLocation="addFavoriteLocation"
       @removeFavoriteLocation="removeFavoriteLocation"
     />
+    </section>
 </template>
 
 <style>

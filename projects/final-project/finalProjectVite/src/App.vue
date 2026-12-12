@@ -2,6 +2,7 @@
   import {ref} from "vue";
   import LocationSearch from './locationSearch.vue';
   import LocationCard from "./locationCard.vue";
+  import LocationWeather from "./locationWeather.vue";
   import { normalizeLocation } from "./normalize.js";
   import { getWorldCoordinatesFromName } from './api.js'; 
   import { addLocation, removeLocation, locationIsSaved} from "./state.js";
@@ -34,6 +35,11 @@
 </script>
 
 <template>
+  <nav>
+    <button type="button" @click="currentTab = 'locationSearch'">Search</button>
+    <button type="button" @click="currentTab = 'locationWeather'">Favorites</button>
+  </nav>
+
   <LocationSearch v-if="currentTab==='locationSearch'" @addFavorite="displayLocationCards"/>
   <section id="dev-output">
     <LocationCard
@@ -45,6 +51,11 @@
       @removeFavoriteLocation="removeFavoriteLocation"
     />
   </section>
+
+  <LocationWeather
+    v-if="currentTab === 'locationWeather'"
+    @removeFavoriteLocation="removeFavoriteLocation"
+  />
 
 </template>
 
