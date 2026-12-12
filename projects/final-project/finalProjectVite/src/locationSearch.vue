@@ -1,16 +1,30 @@
 <script setup>
     import {ref} from "vue";
 
-    const searchValue = ref("");
+    const citySearchValue = ref("");
+    const stateSearchValue = ref("");
+    const regionSearchValue = ref("");
+    const countrySearchValue = ref("");
 
 
-    const emit = defineEmits(["testFunction"]);
+
+    const emit = defineEmits(["addFavorite"]);
     const prop = defineProps({
         devOutput:Object
     });
 
-    function emitTest(){
-        emit("testFunction", searchValue.value);
+    function addFavorite(){
+        const searchSelection = [
+            citySearchValue.value.trim(),
+            stateSearchValue.value.trim(),
+            regionSearchValue.value.trim(),
+            countrySearchValue.value.trim()
+        ].filter(Boolean).join(", ")
+        emit("addFavorite", searchSelection);
+        citySearchValue.value = "";
+        stateSearchValue.value = "";
+        regionSearchValue.value = "";
+        countrySearchValue.value = "";
     }
 
 
@@ -18,14 +32,12 @@
 
 
 <template>
-    <form id="devForm" @submit.prevent="emitTest">
-        <input v-model="searchValue" type="text" id="dev-input" placeholder="Enter the dev input please">
-        <button class="dev-button" type="submit">Run da function</button>
-        <ul v-if="devOutput?.results">
-            <li v-for="place in devOutput.results" :key="place.id">
-                {{ place.name }} — {{ place.latitude }}, {{ place.longitude }}
-            </li>
-        </ul>
+    <form id="devForm" @submit.prevent="addFavorite">
+        <input v-model="citySearchValue" type="text" id="dev-city-input" placeholder="e.g. Las Vegas">
+        <input v-model="stateSearchValue" type="text" id="dev-state-input" placeholder="e.g. Nevada">
+        <input v-model="regionSearchValue" type="text" id="dev-region-input" placeholder="e.g. Clark">
+        <input v-model="countrySearchValue" type="text" id="dev-country-input" placeholder="e.g. United States">
+        <button class="dev-button" type="submit">Search</button>
     </form>
     
 </template>
@@ -34,7 +46,7 @@
     form{
         display: flex;
         justify-content: center;
-        flex-direction: column;
+        flex-direction:column;
         width: 150px;
     }
 </style>

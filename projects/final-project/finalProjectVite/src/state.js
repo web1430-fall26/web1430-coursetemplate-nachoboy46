@@ -14,7 +14,23 @@ function saveLocations(){
     localStorage.setItem("locations",storedLocations);
 }
 
-export function addLocations(object){
+export function addLocation(object){
     loadLocations();
-    //locations.set(object.)
+    locations.set(object.id,object);
+    saveLocations();
+}
+
+export function removeLocation(object){
+    loadLocations();
+    locations.delete(object.id)
+    saveLocations();
+}
+
+export function locationIsSaved(object){
+    loadLocations();
+    if(locations.has(object.id)){
+        return true;
+    } else {
+        return false;
+    }
 }

@@ -9,6 +9,6 @@ export function normalizeLocation(location){
         postcodes:location.postcodes,
         latitude:location.latitude,
         longitude:location.longitude,
-        savedLocation:false
+        savedLocation:null
     }
 }

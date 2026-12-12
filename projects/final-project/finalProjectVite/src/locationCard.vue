@@ -1,15 +1,17 @@
 <script setup>
+    import { locationIsSaved } from './state';
     const emit = defineEmits(["addFavoriteLocation","removeFavoriteLocation"]);
     const props = defineProps({
         location:Object
     });
+    props.savedLocation = locationIsSaved(props);
 
     function addFavoriteLocation(){
-        emit("addFavoriteLocation",props.location.id);
+        emit("addFavoriteLocation",props.location);
     }
 
     function removeFavoriteLocation(){
-        emit("removeFavoriteLocation",props.location.id)
+        emit("removeFavoriteLocation",props.location)
     }
 
 </script>
@@ -32,12 +34,12 @@
 
         <span v-if="props.location.latitude && props.location.longitude">Latitude: {{ props.location.latitude }}, Longitude: {{ props.location.longitude }}</span>
 
-        <Form v-if="props.location.savedLocation === false" @submit.prevent="addFavoriteLocation">
-            <button type="submit">Add Favorite Location</button>
-        </Form>
-        <Form v-else-if="props.location.savedLocation === true" @submit.prevent="removeFavoriteLocation">
-            <button type="submit">Remove Favorite Location</button>
-        </Form>
+        <form v-if="props.location.savedLocation === false" @submit.prevent="addFavoriteLocation">
+            <button class="location-button" type="submit">Add Favorite Location</button>
+        </form>
+        <form v-else-if="props.location.savedLocation === true" @submit.prevent="removeFavoriteLocation">
+            <button class="location-button" type="submit">Remove Favorite Location</button>
+        </form>
     </article>
 </template>
 
@@ -45,21 +47,39 @@
     .location-card{
         display: flex;
         flex-direction: column;
-        justify-content: center;
-
+        justify-content: top;
+        align-items: center;
         border-radius: 4px;
         border-style: solid;
         border-color: white;
+        gap: 3px;
 
         background-color: blueviolet;
 
         width: 400px;
 
         margin: 25px;
+        padding: 8px;
     }
 
     span{
         color:white;
+    }
+
+    .location-card form{
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        width:100%;
+    }
+
+    .location-button{
+        width:200px;
+        height:80px;
+        border-radius: 4px;
+        border-style: solid;
+        border-color:white;
+        background-color:blue;
     }
 </style>
 
