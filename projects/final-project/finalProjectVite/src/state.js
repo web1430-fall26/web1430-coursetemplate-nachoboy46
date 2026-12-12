@@ -34,3 +34,8 @@ export function locationIsSaved(object){
         return false;
     }
 }
+
+export function getAllSaved(){
+    loadLocations();
+    return Array.from(locations.values()); //making a fresh array
+}

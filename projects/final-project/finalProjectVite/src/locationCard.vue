@@ -1,5 +1,8 @@
 <script setup>
     import { locationIsSaved } from './state';
+    import Loader from "./loader.vue";
+    import { displayWeather } from './api';
+    import { onMounted, ref } from 'vue';
     const emit = defineEmits(["addFavoriteLocation","removeFavoriteLocation"]);
     const props = defineProps({
         location:Object
@@ -13,6 +16,23 @@
     function removeFavoriteLocation(){
         emit("removeFavoriteLocation",props.location)
     }
+
+    const weather = ref(null);
+    const weatherLoading = ref(true);
+    const weatherError = ref("");
+
+    onMounted(async function(){ //runs when the card is added
+        try {
+            weather.value = await displayWeather(
+                props.location.latitude,
+                props.location.longitude
+            );
+        } catch (error) {
+            weatherError.value = `${error}`;
+        }
+        weatherLoading.value = false;
+        console.log(weather);
+    });
 
 </script>
 
@@ -40,6 +60,24 @@
         <form v-else-if="props.location.savedLocation === true" @submit.prevent="removeFavoriteLocation">
             <button class="location-button" type="submit">Remove Favorite Location</button>
         </form>
+
+        <section class="weather-section">
+            <Loader v-if="weatherLoading"/>
+
+            <p v-else-if="weatherError">{{ weatherError }}</p>
+
+            <div v-else-if="weather">
+                <h2>Current weather: </h2>
+                <p>
+                    {{ weather.current.temperature_2m }}
+                    {{ weather.current_units.temperature_2m }}
+                </p>
+                <p v-if="weather.daily?.precipitation_probability_max?.[0] != null"> <!--? breaks the chains and apparently it's a list so [0] selects the first item-->
+                    Chance of precipitation today:
+                    {{ weather.daily.precipitation_probability_max[0]}}%
+                </p>
+            </div>
+        </section>
     </article>
 </template>
 
@@ -81,54 +119,9 @@
         border-color:white;
         background-color:blue;
     }
+
+    p{
+        color:white;
+    }
 </style>
 
-
-admin1
-: 
-"Utah"
-admin1_id
-: 
-5549030
-admin2
-: 
-"Uintah County"
-admin2_id
-: 
-5783919
-country
-: 
-"United States"
-country_code
-: 
-"US"
-country_id
-: 
-6252001
-elevation
-: 
-1624
-feature_code
-: 
-"PPLA2"
-id
-: 
-5784154
-latitude
-: 
-40.45552
-longitude
-: 
--109.52875
-name
-: 
-"Vernal"
-population
-: 
-11200
-postcodes
-: 
-(2) ['84078', '84079']
-timezone
-: 
-"America/Denver"

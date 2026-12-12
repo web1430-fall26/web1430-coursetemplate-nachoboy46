@@ -7,7 +7,7 @@
   import { addLocation, removeLocation, locationIsSaved} from "./state.js";
 
   const output = ref([]);
-  const currentTab = ref("locationSearch");
+  const currentTab = ref("locationWeather");
 
   function addFavoriteLocation(location){
     location.savedLocation = true;
