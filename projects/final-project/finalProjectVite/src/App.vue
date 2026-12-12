@@ -24,6 +24,7 @@
   }
 
   async function displayLocationCards(name){
+    output.value = [];
     searchLoading.value = true;
     searchError.value = "";
 
@@ -37,6 +38,7 @@
       });
       output.value = normalizedData;
     } catch (error) {
+      output.value = [];
       searchError.value = String(error);
     }
     searchLoading.value = false;
@@ -44,9 +46,9 @@
 </script>
 
 <template>
-  <nav>
-    <button type="button" @click="currentTab = 'locationSearch'">Search</button>
-    <button type="button" @click="currentTab = 'locationWeather'">Favorites</button>
+  <nav role="tablist">
+    <button type="button" role="tab" :aria-selected="currentTab === 'locationSearch'" @click="currentTab = 'locationSearch'">Search</button>
+    <button type="button" role="tab" :aria-selected="currentTab === 'locationWeather'" @click="currentTab = 'locationWeather'">Favorites</button>
   </nav>
 
   <LocationSearch v-if="currentTab==='locationSearch'" @addFavorite="displayLocationCards"/>
@@ -71,5 +73,21 @@
 </template>
 
 <style>
+  button{
+        width:200px;
+        height:80px;
+        border-radius: 4px;
+        border-style: solid;
+        border-color:white;
+        background-color:blue;
+    }
 
+  nav button[aria-selected="true"]{
+    background-color:darkred;
+  }
+
+  input{
+    width:300px;
+    height:50px;
+  }
 </style>
