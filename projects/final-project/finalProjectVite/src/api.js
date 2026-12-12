@@ -10,6 +10,9 @@ export async function getWorldCoordinatesFromName(locationName, count=10){
         const url = `https://geocoding-api.open-meteo.com/v1/search?${params}`;
 
         const response = await fetch(url);
+        if(!response.ok){
+            throw new Error(`Error: Search failed: (HTTP ${response.status})`);
+        }
 
         const data = await response.json();
 
@@ -17,7 +20,7 @@ export async function getWorldCoordinatesFromName(locationName, count=10){
 
         return data;
     } catch (error){
-        throw new Error("Error in getting location: ", error);
+        throw new Error(`Error in getting location: ${error}`);
     }
     
 }
@@ -36,12 +39,12 @@ export async function displayWeather(latitude,longitude){
     try {
         const response = await fetch(url);
         if(!response.ok){
-            throw new Error("Failed to fetch weather, response.ok is false");
+            throw new Error(`Failed to fetch weather, reponse.ok is false. (HTTP ${response.status}).`);
         }
-        const data = await response.json();
 
+        const data = await response.json();
         return data;
     } catch (error) {
-        throw new Error("Error getting weather: ", error);
+        throw new Error(`Error getting weather: ${error}`);
     }
 }

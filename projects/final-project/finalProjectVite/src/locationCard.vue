@@ -25,7 +25,7 @@
                 props.location.longitude
             );
         } catch (error) {
-            weatherError.value = `${error}`;
+            weatherError.value = `Error loading weather: ${error}`;
         }
         weatherLoading.value = false;
         console.log(weather);

@@ -3,11 +3,14 @@
   import LocationSearch from './locationSearch.vue';
   import LocationCard from "./locationCard.vue";
   import LocationWeather from "./locationWeather.vue";
+  import Loader from "./loader.vue";
   import { normalizeLocation } from "./normalize.js";
   import { getWorldCoordinatesFromName } from './api.js'; 
   import { addLocation, removeLocation, locationIsSaved} from "./state.js";
 
   const output = ref([]);
+  const searchLoading = ref(false);
+  const searchError = ref("");
   const currentTab = ref("locationWeather");
 
   function addFavoriteLocation(location){
@@ -21,16 +24,22 @@
   }
 
   async function displayLocationCards(name){
-    const data = await getWorldCoordinatesFromName(name);
-    let normalizedData = [];
-    (data.results ?? []).forEach(function(dataPiece){ //[] is in case there is no results
-      const location = normalizeLocation(dataPiece);
-      location.savedLocation=locationIsSaved(location);
-      normalizedData.push(location);
-    });
-    output.value = normalizedData;
-    //output.value = data.results ?? [];
-    //output.value.push(...(data.results ?? []));
+    searchLoading.value = true;
+    searchError.value = "";
+
+    try {
+      const data = await getWorldCoordinatesFromName(name);
+      let normalizedData = [];
+      (data.results ?? []).forEach(function(dataPiece){ //[] is in case there is no results
+        const location = normalizeLocation(dataPiece);
+        location.savedLocation=locationIsSaved(location);
+        normalizedData.push(location);
+      });
+      output.value = normalizedData;
+    } catch (error) {
+      searchError.value = String(error);
+    }
+    searchLoading.value = false;
   }
 </script>
 
@@ -41,6 +50,8 @@
   </nav>
 
   <LocationSearch v-if="currentTab==='locationSearch'" @addFavorite="displayLocationCards"/>
+  <Loader v-if="currentTab==='locationSearch' && searchLoading"/>
+  <p v-if="searchError">{{ searchError }}</p>
   <section id="dev-output">
     <LocationCard
       v-if="currentTab==='locationSearch'"
